@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CyberWatch security monitoring and threat intelligence dashboard demo.">
+  <title>CyberWatch | Security Operations Center</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">⌘</div>
+        <div>
+          <h2>Cyber<span>Watch</span></h2>
+          <small>SECURITY INTELLIGENCE</small>
+        </div>
+      </div>
+
+      <div class="nav-label">WORKSPACE</div>
+
+      <nav class="navigation">
+        <a href="#overview" class="nav-link active" data-section="overview">
+          <span>▦</span> Overview
+        </a>
+        <a href="#threats" class="nav-link" data-section="threats">
+          <span>◈</span> Threat Monitoring
+        </a>
+        <a href="#incidents" class="nav-link" data-section="incidents">
+          <span>⚑</span> Incidents
+        </a>
+        <a href="#intelligence" class="nav-link" data-section="intelligence">
+          <span>⌕</span> IP Intelligence
+        </a>
+        <a href="#analytics" class="nav-link" data-section="analytics">
+          <span>▥</span> Analytics
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="system-status">
+          <span class="status-dot"></span>
+          <div>
+            <strong>System Operational</strong>
+            <small>Demo environment</small>
+          </div>
+        </div>
+
+        <div class="profile">
+          <div class="avatar">CW</div>
+          <div>
+            <strong>Security Analyst</strong>
+            <small>Demo account</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+          <div>
+            <p class="breadcrumb">Workspace / <span id="pageName">Overview</span></p>
+            <h1 id="pageTitle">Security Overview</h1>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="demo-badge">● DEMO DATA</span>
+          <div class="top-avatar">SA</div>
+        </div>
+      </header>
+
+      <div class="content">
+
+        <!-- OVERVIEW -->
+        <section id="overview" class="page-section">
+          <div class="welcome">
+            <div>
+              <h2>Security Operations Center</h2>
+              <p>Monitor simulated security activity and review sample incidents.</p>
+            </div>
+            <div class="date-display" id="currentDate"></div>
+          </div>
+
+          <!-- STAT CARDS -->
+          <div class="stats-grid">
+
+            <article class="stat-card">
+              <div class="stat-top">
+                <span>Total Events</span>
+                <span class="stat-icon blue">◈</span>
+              </div>
+              <h2 id="totalEvents">1,284</h2>
+              <p class="stat-note">Sample security events</p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top">
+                <span>Critical Alerts</span>
+                <span class="stat-icon red">⚠</span>
+              </div>
+              <h2 id="criticalCount">08</h2>
+              <p class="stat-note">Requires priority review</p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top">
+                <span>Open Incidents</span>
+                <span class="stat-icon orange">⚑</span>
+              </div>
+              <h2 id="openIncidents">12</h2>
+              <p class="stat-note">Sample incident records</p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top">
+                <span>Resolved</span>
+                <span class="stat-icon green">✓</span>
+              </div>
+              <h2 id="resolvedCount">86</h2>
+              <p class="stat-note">Resolved sample records</p>
+            </article>
+
+          </div>
+
+          <!-- CHART AND SUMMARY -->
+          <div class="dashboard-grid">
+
+            <article class="panel chart-panel" id="analytics">
+              <div class="panel-heading">
+                <div>
+                  <h3>Threat Activity</h3>
+                  <p>Simulated event distribution over time</p>
+                </div>
+                <span class="live-label">● SIMULATED</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="threatChart"></canvas>
+              </div>
+            </article>
+
+            <article class="panel severity-panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Threat Severity</h3>
+                  <p>Distribution of sample alerts</p>
+                </div>
+              </div>
+              <div class="severity-list">
+                <div class="severity-item">
+                  <div><span class="severity-dot critical"></span> Critical</div>
+                  <strong>08</strong>
+                </div>
+                <div class="severity-bar"><span class="critical-fill"></span></div>
+
+                <div class="severity-item">
+                  <div><span class="severity-dot high"></span> High</div>
+                  <strong>24</strong>
+                </div>
+                <div class="severity-bar"><span class="high-fill"></span></div>
+
+                <div class="severity-item">
+                  <div><span class="severity-dot medium"></span> Medium</div>
+                  <strong>46</strong>
+                </div>
+                <div class="severity-bar"><span class="medium-fill"></span></div>
+
+                <div class="severity-item">
+                  <div><span class="severity-dot low"></span> Low</div>
+                  <strong>18</strong>
+                </div>
+                <div class="severity-bar"><span class="low-fill"></span></div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- RECENT EVENTS -->
+          <article class="panel table-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Recent Security Events</h3>
+                <p>Latest simulated monitoring records</p>
+              </div>
+              <button class="outline-btn" data-go="threats">View all events →</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>EVENT ID</th>
+                    <th>EVENT TYPE</th>
+                    <th>SOURCE IP</th>
+                    <th>SEVERITY</th>
+                    <th>TIME</th>
+                  </tr>
+                </thead>
+                <tbody id="overviewEvents"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- THREAT MONITORING -->
+        <section id="threats" class="page-section hidden">
+          <div class="section-intro">
+            <h2>Threat Monitoring</h2>
+            <p>Search and filter the simulated security event database.</p>
+          </div>
+
+          <article class="panel table-panel">
+            <div class="filters">
+              <input type="text" id="eventSearch" placeholder="Search event, type or IP...">
+              <select id="severityFilter">
+                <option value="all">All severities</option>
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>EVENT ID</th>
+                    <th>EVENT TYPE</th>
+                    <th>SOURCE IP</th>
+                    <th>SEVERITY</th>
+                    <th>STATUS</th>
+                  </tr>
+                </thead>
+                <tbody id="allEvents"></tbody>
+              </table>
+            </div>
+            <p class="table-footer" id="eventCount"></p>
+          </article>
+        </section>
+
+        <!-- INCIDENTS -->
+        <section id="incidents" class="page-section hidden">
+          <div class="section-intro">
+            <h2>Incident Management</h2>
+            <p>Review and update simulated incident records.</p>
+          </div>
+
+          <div class="incident-grid" id="incidentList"></div>
+        </section>
+
+        <!-- IP INTELLIGENCE -->
+        <section id="intelligence" class="page-section hidden">
+          <div class="section-intro">
+            <h2>IP Intelligence</h2>
+            <p>Look up sample IP records from the local demo dataset.</p>
+          </div>
+
+          <article class="panel lookup-panel">
+            <h3>IP Reputation Lookup</h3>
+            <p>Enter an IP address to check its simulated record.</p>
+
+            <div class="lookup-form">
+              <input type="text" id="ipInput" placeholder="Example: 192.0.2.10">
+              <button id="lookupBtn" class="primary-btn">Search IP</button>
+            </div>
+
+            <div id="ipResult" class="ip-result">
+              <div class="empty-state">
+                <span>⌕</span>
+                <p>Enter an IP address to view its sample record.</p>
+              </div>
+            </div>
+            <p class="disclaimer">This is an illustrative dataset, not a live IP reputation service.</p>
+          </article>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section id="analyticsPage" class="page-section hidden">
+          <div class="section-intro">
+            <h2>Security Analytics</h2>
+            <p>Explore the simulated security activity summary.</p>
+          </div>
+
+          <article class="panel chart-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Event Trends</h3>
+                <p>Sample event counts by day</p>
+              </div>
+            </div>
+            <div class="chart-container large-chart">
+              <canvas id="analyticsChart"></canvas>
+            </div>
+          </article>
+        </section>
+
+        <footer>
+          <span>© 2026 CyberWatch</span>
+          <span>Educational demonstration · Simulated data only</span>
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
